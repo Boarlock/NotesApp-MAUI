@@ -4,6 +4,7 @@
 
     <ShellContent
         Title="Notes"
+        ContentTemplate="{DataTemplate main:MainPage}"
         Route="MainPage" />
 
 </Shell>

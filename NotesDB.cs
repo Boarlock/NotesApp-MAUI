@@ -1,22 +1,35 @@
+using System.Collections.ObjectModel;
 using System.Text.Json;
 
 namespace Notes;
 
 public class NotesDB {
 
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
+
+    public static string TempPath { get; } = Path.Combine(FileSystem.AppDataDirectory, "TEMP.json");
     public static string NotesPath { get; } = Path.Combine(FileSystem.AppDataDirectory, "NOTES.json");
-    public List<Note> Notes = null!;
+    public ObservableCollection<Note> Notes { get; private set; } = [];
 
     private static readonly JsonSerializerOptions Options = new() {
 
         WriteIndented = true
     };
 
-    public static async Task SaveNotesAsync(List<Note> notes) {
+    public async Task SaveNotesAsync() {
 
-        string json = JsonSerializer.Serialize(notes, Options);
+        await _saveLock.WaitAsync();
 
-        await File.WriteAllTextAsync(NotesPath, json);
+        try {
+
+            string json = JsonSerializer.Serialize(Notes, Options);
+            await File.WriteAllTextAsync(TempPath, json);
+            File.Move(TempPath, NotesPath, true);
+        }
+        finally {
+
+            _saveLock.Release();
+        }
     }
 
     public async Task LoadNotesAsync() {
@@ -29,6 +42,6 @@ public class NotesDB {
 
         string json = await File.ReadAllTextAsync(NotesPath);
 
-        Notes = JsonSerializer.Deserialize<List<Note>>(json, Options) ?? [];
+        Notes = JsonSerializer.Deserialize<ObservableCollection<Note>>(json, Options) ?? [];
     }
 }
