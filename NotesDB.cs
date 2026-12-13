@@ -9,7 +9,7 @@ public class NotesDB {
 
     public static string TempPath { get; } = Path.Combine(FileSystem.AppDataDirectory, "TEMP.json");
     public static string NotesPath { get; } = Path.Combine(FileSystem.AppDataDirectory, "NOTES.json");
-    public ObservableCollection<Note> Notes { get; private set; } = [];
+    public ObservableCollection<Note> Notes { get; } = [];
 
     private static readonly JsonSerializerOptions Options = new() {
 
@@ -34,14 +34,40 @@ public class NotesDB {
 
     public async Task LoadNotesAsync() {
 
-        if (!File.Exists(NotesPath)) {
+        List<Note> loaded = [];
 
-            Notes = [];
-            return;
+        if (File.Exists(NotesPath)) {
+
+            string json = await File.ReadAllTextAsync(NotesPath);
+            loaded = JsonSerializer.Deserialize<List<Note>>(json, Options) ?? [];
         }
 
-        string json = await File.ReadAllTextAsync(NotesPath);
+        Notes.Clear();
 
-        Notes = JsonSerializer.Deserialize<ObservableCollection<Note>>(json, Options) ?? [];
+        foreach (Note note in loaded)
+            Notes.Add(note);
     }
+
+#if DEBUG
+    public void PopulateTestNotes(int count = 30) {
+
+        if (Notes.Count > 0)
+            return;
+
+        for (int i = 1; i <= count; i++) {
+
+            DateTime time = DateTime.UtcNow.AddHours(-7 * i);
+
+            Notes.Add(new Note {
+
+                Title = i % 5 == 0
+                    ? $"Note {i} with a very long title that should get cut off at the end"
+                    : $"Note {i}",
+                Content = $"Test content for note {i}.",
+                Created = time,
+                LastModified = time
+            });
+        }
+    }
+#endif
 }
