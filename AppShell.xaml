@@ -1,0 +1,9 @@
+<Shell
+    xmlns:main="clr-namespace:Notes"
+    x:Class="Notes.AppShell">
+
+    <ShellContent
+        Title="Notes"
+        Route="MainPage" />
+
+</Shell>
