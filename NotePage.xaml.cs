@@ -1,3 +1,6 @@
+using Microsoft.Maui.Controls.Shapes;
+using CommunityToolkit.Maui;
+
 namespace Notes;
 
 public partial class NotePage : ContentPage {
@@ -15,9 +18,27 @@ public partial class NotePage : ContentPage {
         BindingContext = note;
     }
 
-    protected override async void OnAppearing() {
+    protected override void OnAppearing() {
+
+        base.OnAppearing();
 
         MainPage.Navigating = false;
+    }
+
+    private async void OnDeleteClicked(object? sender, EventArgs e) {
+
+        await this.ShowPopupAsync(new Label {
+
+            Text = "This is a very important message!"
+        }, new PopupOptions {
+
+            CanBeDismissedByTappingOutsideOfPopup = false,
+            Shape = new RoundRectangle {
+                CornerRadius = new CornerRadius(20, 20, 20, 20),
+                StrokeThickness = 2,
+                Stroke = Colors.LightGray
+            }
+        })
     }
 
     private void OnFieldFocus(object? sender, EventArgs e) {

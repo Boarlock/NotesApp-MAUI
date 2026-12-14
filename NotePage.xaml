@@ -7,6 +7,12 @@
     x:DataType="main:Note"
     Title="Note Editor">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            IconImageSource="trash_icon.png"
+            Clicked="OnDeleteClicked" />
+    </ContentPage.ToolbarItems>
+
     <ScrollView>
         <VerticalStackLayout>
 

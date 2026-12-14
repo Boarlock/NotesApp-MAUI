@@ -19,7 +19,7 @@ public class NotesDB {
     public async Task SaveNoteAsync(Note note) {
 
         if (!Notes.Contains(note))
-            Notes.Add(note);
+            Notes.Insert(0, note);
 
         await SaveNotesAsync();
     }

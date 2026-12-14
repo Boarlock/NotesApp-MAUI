@@ -13,8 +13,23 @@ public class Note : INotifyPropertyChanged {
     public DateTime Created { get; init; } = DateTime.UtcNow;
     public string CreatedStringClean => Created.ToLocalTime().ToString("MMM dd, yyyy '●' hh:mm tt");
 
-    public string Title { get; set; } = string.Empty;
-    public string Content { get; set; } = string.Empty;
+    public string Title {
+
+        get;
+        set {
+            field = value;
+            Notify();
+        }
+    } = string.Empty;
+
+    public string Content {
+
+        get;
+        set {
+            field = value;
+            Notify();
+        }
+    } = string.Empty;
 
     public DateTime LastModified {
 

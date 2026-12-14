@@ -63,7 +63,7 @@
 
                         <Grid
                             ColumnDefinitions="*,48"
-                            RowDefinitions="48,32,32"
+                            RowDefinitions="48,Auto,32"
                             Margin="10">
 
                             <Label
@@ -85,8 +85,6 @@
                                 FontAutoScalingEnabled="False"
                                 Text="{Binding Content}"
                                 TextColor="#b3b7c4"
-                                MaxLines="1"
-                                LineBreakMode="TailTruncation"
                                 VerticalTextAlignment="Center"
                                 HorizontalTextAlignment="Start" />
 
@@ -97,6 +95,8 @@
                                 FontAutoScalingEnabled="False"
                                 Text="{Binding LastModifiedStringClean}"
                                 TextColor="#b3b7c4"
+                                MaxLines="1"
+                                LineBreakMode="TailTruncation"
                                 VerticalTextAlignment="Center"
                                 HorizontalTextAlignment="Start" />
 
