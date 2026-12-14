@@ -16,6 +16,9 @@ public class NotesDB {
         WriteIndented = true
     };
 
+    public bool DeleteNote(Note note)
+        => Notes.Remove(note);
+
     public async Task SaveNoteAsync(Note note) {
 
         if (!Notes.Contains(note))

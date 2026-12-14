@@ -1,4 +1,4 @@
-using CommunityToolkit.Maui.Core;
+using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 
 namespace Notes;
@@ -11,7 +11,7 @@ public static class MauiProgram {
 
         builder
             .UseMauiApp<App>()
-            .UseMauiCommunityToolkitCore()
+            .UseMauiCommunityToolkit()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

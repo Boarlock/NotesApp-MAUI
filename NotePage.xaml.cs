@@ -1,9 +1,12 @@
-using Microsoft.Maui.Controls.Shapes;
 using CommunityToolkit.Maui;
+using CommunityToolkit.Maui.Extensions;
+using Microsoft.Maui.Controls.Shapes;
 
 namespace Notes;
 
 public partial class NotePage : ContentPage {
+
+    public static bool Navigating => MainPage.Navigating;
 
     public NotePage() {
 
@@ -27,21 +30,33 @@ public partial class NotePage : ContentPage {
 
     private async void OnDeleteClicked(object? sender, EventArgs e) {
 
-        await this.ShowPopupAsync(new Label {
+        if (Navigating)
+            return;
 
-            Text = "This is a very important message!"
-        }, new PopupOptions {
+        var result = await this.ShowPopupAsync<bool>(new DeletePopup(), new PopupOptions {
 
-            CanBeDismissedByTappingOutsideOfPopup = false,
             Shape = new RoundRectangle {
-                CornerRadius = new CornerRadius(20, 20, 20, 20),
+
+                CornerRadius = new CornerRadius(20),
                 StrokeThickness = 2,
                 Stroke = Colors.LightGray
             }
-        })
+        });
+
+        if (!result.WasDismissedByTappingOutsideOfPopup && result.Result) {
+
+            if (!App.Database.DeleteNote((Note)BindingContext))
+                throw new InvalidOperationException("Note doesn't exist in database.");
+
+            MainPage.Navigating = true;
+            await Shell.Current.GoToAsync("..");
+        }
     }
 
     private void OnFieldFocus(object? sender, EventArgs e) {
+
+        if (Navigating)
+            return;
 
         if (sender is Entry)
             EntryBorder.Stroke = Color.FromArgb("#427ee4");
@@ -51,6 +66,9 @@ public partial class NotePage : ContentPage {
     }
 
     private void OnFieldUnfocus(object? sender, EventArgs e) {
+
+        if (Navigating)
+            return;
 
         if (sender is Entry)
             EntryBorder.Stroke = Color.FromArgb("#3e434e");
@@ -63,7 +81,8 @@ public partial class NotePage : ContentPage {
     private async void OnTextChanged(object? sender, TextChangedEventArgs e) {
 
         // ignore the initial fill from binding
-        if (sender is not VisualElement { IsFocused: true })
+        if (sender is not VisualElement { IsFocused: true } ||
+            Navigating)
             return;
 
         Note note = (Note)BindingContext;

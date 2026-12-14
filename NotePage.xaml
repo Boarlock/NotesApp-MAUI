@@ -24,7 +24,7 @@
                 TextColor="#427ee4"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
-                Margin="10,10,0,5"/>
+                Margin="10,10,0,5" />
 
             <Border
                 x:Name="EntryBorder"
@@ -44,7 +44,7 @@
                     Focused="OnFieldFocus"
                     Unfocused="OnFieldUnfocus"
                     TextChanged="OnTextChanged"
-                    Margin="10"/>
+                    Margin="10" />
 
             </Border>
 
@@ -56,7 +56,7 @@
                 TextColor="#427ee4"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
-                Margin="10,0,0,5"/>
+                Margin="10,0,0,5" />
 
             <Border
                 x:Name="EditorBorder"
@@ -90,7 +90,7 @@
                 TextColor="White"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
-                Margin="10,10,0,0"/>
+                Margin="10,10,0,0" />
 
             <Label
                 FontSize="12"
@@ -100,7 +100,7 @@
                 TextColor="White"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
-                Margin="10,0,0,0"/>
+                Margin="10,0,0,0" />
 
             <Label
                 FontSize="12"
@@ -110,7 +110,7 @@
                 TextColor="White"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
-                Margin="10,10,0,0"/>
+                Margin="10,10,0,0" />
 
             <Label
                 FontSize="12"
@@ -120,7 +120,7 @@
                 TextColor="White"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
-                Margin="10,0,0,0"/>
+                Margin="10,0,0,0" />
 
         </VerticalStackLayout>
     </ScrollView>
