@@ -99,6 +99,8 @@
                                 FontAutoScalingEnabled="False"
                                 Text="{Binding Content}"
                                 TextColor="#b3b7c4"
+                                MaxLines="3"
+                                LineBreakMode="TailTruncation"
                                 VerticalTextAlignment="Center"
                                 HorizontalTextAlignment="Start" />
 
