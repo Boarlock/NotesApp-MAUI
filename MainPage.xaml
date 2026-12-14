@@ -11,7 +11,7 @@
         <Grid
             Grid.Row="0"
             ColumnDefinitions="36,*,48,48"
-            RowDefinitions="48"
+            RowDefinitions="48,Auto"
             Margin="10">
 
             <Image
@@ -43,6 +43,20 @@
                 Padding="12"
                 Clicked="OnSearchClicked"/>
 
+            <Entry
+                Grid.Column="0" Grid.Row="1"
+                Grid.ColumnSpan="4"
+                x:Name="SearchText"
+                FontSize="20"
+                FontFamily="SansSerif"
+                Text="{Binding Filter}"
+                TextColor="White"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                TextChanged="OnSearchChanged"
+                IsEnabled="{Binding SearchOpen}"
+                Margin="10" />
+
         </Grid>
 
         <CollectionView
@@ -55,6 +69,7 @@
                         Stroke="#3e434e"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 12"
+                        IsEnabled="{Binding NotFiltered}"
                         Margin="10">
 
                         <Border.GestureRecognizers>
@@ -64,6 +79,7 @@
                         <Grid
                             ColumnDefinitions="*,48"
                             RowDefinitions="48,Auto,32"
+                            IsEnabled="{Binding NotFiltered}"
                             Margin="10">
 
                             <Label

@@ -8,8 +8,10 @@ public partial class MainPage : ContentPage {
     private bool _loaded;
 
     public static bool Navigating { get; set; }
+    public static string Filter { get; private set; } = string.Empty;
+    public static bool SearchOpen { get; private set; }
 
-    public ObservableCollection<Note> Notes => App.Database.Notes;
+    public static ObservableCollection<Note> Notes => App.Database.Notes;
 
     public MainPage() {
 
@@ -49,6 +51,11 @@ public partial class MainPage : ContentPage {
 
         if (Navigating)
             return;
+
+        SearchOpen = !SearchOpen;
+
+        if (!SearchOpen)
+            Filter = string.Empty;
     }
 
     private async void OnNoteClicked(object? sender, TappedEventArgs e) {
@@ -67,5 +74,14 @@ public partial class MainPage : ContentPage {
         if (sender is not BindableObject { BindingContext: Note note } ||
             Navigating)
             return;
+    }
+
+    private void OnSearchChanged(object? sender, EventArgs e) {
+
+        if (Navigating)
+            return;
+
+        foreach (Note note in Notes)
+            note.Notify();
     }
 }

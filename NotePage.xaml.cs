@@ -6,6 +6,8 @@ namespace Notes;
 
 public partial class NotePage : ContentPage {
 
+    private int _saveVersion;
+
     public static bool Navigating => MainPage.Navigating;
 
     public NotePage() {
@@ -45,10 +47,9 @@ public partial class NotePage : ContentPage {
 
         if (!result.WasDismissedByTappingOutsideOfPopup && result.Result) {
 
-            if (!App.Database.DeleteNote((Note)BindingContext))
-                throw new InvalidOperationException("Note doesn't exist in database.");
-
             MainPage.Navigating = true;
+
+            await App.Database.DeleteNoteAsync((Note)BindingContext);
             await Shell.Current.GoToAsync("..");
         }
     }
@@ -89,6 +90,8 @@ public partial class NotePage : ContentPage {
         note.LastModified = DateTime.UtcNow;
         note.Saved = false;
 
+        int version = ++_saveVersion;
+
         try {
 
             await App.Database.SaveNoteAsync(note);
@@ -96,10 +99,12 @@ public partial class NotePage : ContentPage {
         catch (Exception ex) {
 
             await DisplayAlertAsync("Save failed", ex.Message, "OK");
+            return;
         }
-        finally {
 
+        await Task.Delay(500);
+
+        if (version == _saveVersion)
             note.Saved = true;
-        }
     }
 }
