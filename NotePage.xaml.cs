@@ -87,6 +87,7 @@ public partial class NotePage : ContentPage {
 
         Note note = (Note)BindingContext;
         note.LastModified = DateTime.UtcNow;
+        note.Saved = false;
 
         try {
 
@@ -95,6 +96,10 @@ public partial class NotePage : ContentPage {
         catch (Exception ex) {
 
             await DisplayAlertAsync("Save failed", ex.Message, "OK");
+        }
+        finally {
+
+            note.Saved = true;
         }
     }
 }

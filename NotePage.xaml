@@ -9,6 +9,9 @@
 
     <ContentPage.ToolbarItems>
         <ToolbarItem
+            IconImageSource="save_icon.png"
+            IsEnabled="{Binding Saving}" />
+        <ToolbarItem
             IconImageSource="trash_icon.png"
             Clicked="OnDeleteClicked" />
     </ContentPage.ToolbarItems>

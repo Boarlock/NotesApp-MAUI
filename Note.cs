@@ -13,10 +13,22 @@ public class Note : INotifyPropertyChanged {
     public DateTime Created { get; init; } = DateTime.UtcNow;
     public string CreatedStringClean => Created.ToLocalTime().ToString("MMM dd, yyyy '●' hh:mm tt");
 
+    public bool Saved {
+
+        get;
+        set {
+
+            field = value;
+            Notify();
+
+        }
+    } = true;
+
     public string Title {
 
         get;
         set {
+
             field = value;
             Notify();
         }
@@ -26,6 +38,7 @@ public class Note : INotifyPropertyChanged {
 
         get;
         set {
+
             field = value;
             Notify();
         }
@@ -35,6 +48,7 @@ public class Note : INotifyPropertyChanged {
 
         get;
         set {
+
             field = value;
             Notify();
             Notify(nameof(LastModifiedStringClean));
