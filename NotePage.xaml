@@ -3,10 +3,78 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:main="clr-namespace:Notes"
     x:Class="Notes.NotePage"
-    BackgroundColor="#13161e">
-    
-    <VerticalStackLayout>
-        
-    </VerticalStackLayout>
-    
+    BackgroundColor="#13161e"
+    x:DataType="main:Note"
+    Title="Note Editor">
+
+    <ScrollView>
+        <VerticalStackLayout>
+
+            <Label
+                FontSize="16"
+                FontFamily="SansSerif"
+                FontAutoScalingEnabled="False"
+                Text="Title"
+                TextColor="#427ee4"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                Margin="10,10,0,5"/>
+
+            <Border
+                x:Name="EntryBorder"
+                Stroke="#3e434e"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Margin="10,0,10,10">
+
+                <Entry
+                    x:Name="TitleText"
+                    FontSize="22"
+                    FontFamily="SansSerif"
+                    Text="{Binding Title}"
+                    TextColor="White"
+                    VerticalTextAlignment="Center"
+                    HorizontalTextAlignment="Start"
+                    Focused="OnFieldFocus"
+                    Unfocused="OnFieldUnfocus"
+                    Margin="10"/>
+
+            </Border>
+
+            <Label
+                FontSize="16"
+                FontFamily="SansSerif"
+                FontAutoScalingEnabled="False"
+                Text="Content"
+                TextColor="#427ee4"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                Margin="10,0,0,5"/>
+
+            <Border
+                x:Name="EditorBorder"
+                Stroke="#3e434e"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Margin="10,0,10,10">
+
+                <Editor
+                    x:Name="ContentText"
+                    FontSize="22"
+                    FontFamily="SansSerif"
+                    Text="{Binding Content}"
+                    TextColor="White"
+                    VerticalTextAlignment="Start"
+                    HorizontalTextAlignment="Start"
+                    Focused="OnFieldFocus"
+                    Unfocused="OnFieldUnfocus"
+                    TextChanged="OnTextChanged"
+                    Margin="10"
+                    HeightRequest="200"
+                    AutoSize="TextChanges" />
+
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

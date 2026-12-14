@@ -10,30 +10,30 @@
 
         <Grid
             Grid.Row="0"
-            ColumnDefinitions="48,*,48,48"
+            ColumnDefinitions="36,*,48,48"
             RowDefinitions="48"
             Margin="10">
 
             <Image
                 Grid.Column="0" Grid.Row="0"
-                Source="note_icon.png"
-                Margin="0,10" />
+                Source="note_icon.png" />
 
             <Label
                 Grid.Column="1" Grid.Row="0"
-                FontSize="32"
+                FontSize="28"
                 FontFamily="SansSerif"
                 FontAutoScalingEnabled="False"
                 Text="Notes"
+                TextColor="White"
                 VerticalTextAlignment="Center"
-                HorizontalTextAlignment="Start" />
+                HorizontalTextAlignment="Start"
+                Margin="10,0"/>
 
             <ImageButton
                 Grid.Column="2" Grid.Row="0"
                 Source="add_icon.png"
                 BackgroundColor="Transparent"
                 Padding="12"
-                Margin="0,10"
                 Clicked="OnAddClicked"/>
 
             <ImageButton
@@ -41,7 +41,6 @@
                 Source="search_icon.png"
                 BackgroundColor="Transparent"
                 Padding="12"
-                Margin="0,10"
                 Clicked="OnSearchClicked"/>
 
         </Grid>
@@ -73,7 +72,7 @@
                                 FontFamily="SansSerif"
                                 FontAutoScalingEnabled="False"
                                 Text="{Binding Title}"
-                                TextColor="#ecedee"
+                                TextColor="White"
                                 MaxLines="1"
                                 LineBreakMode="TailTruncation"
                                 VerticalTextAlignment="Center"
@@ -93,13 +92,11 @@
 
                             <Label
                                 Grid.Column="0" Grid.Row="2"
-                                FontSize="16"
+                                FontSize="14"
                                 FontFamily="SansSerif"
                                 FontAutoScalingEnabled="False"
                                 Text="{Binding LastModifiedStringClean}"
                                 TextColor="#b3b7c4"
-                                MaxLines="1"
-                                LineBreakMode="TailTruncation"
                                 VerticalTextAlignment="Center"
                                 HorizontalTextAlignment="Start" />
 
@@ -112,11 +109,8 @@
 
                         </Grid>
                     </Border>
-
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-
     </Grid>
-
 </ContentPage>

@@ -9,12 +9,39 @@ public class NotesDB {
 
     public static string TempPath { get; } = Path.Combine(FileSystem.AppDataDirectory, "TEMP.json");
     public static string NotesPath { get; } = Path.Combine(FileSystem.AppDataDirectory, "NOTES.json");
-    public ObservableCollection<Note> Notes { get; } = [];
+    public ObservableCollection<Note> Notes { get; private set; } = [];
 
     private static readonly JsonSerializerOptions Options = new() {
 
         WriteIndented = true
     };
+
+    public async Task SaveNoteAsync(Note note) {
+
+        await _saveLock.WaitAsync();
+
+        ObservableCollection<Note> newNotes = [..Notes];
+
+        int ind = Notes.IndexOf(Notes.First(n => n.Id == note.Id));
+
+        if (ind == -1)
+            newNotes.Add(note);
+
+        else
+            newNotes[ind] = note;
+
+        try {
+
+            string json = JsonSerializer.Serialize(newNotes, Options);
+            await File.WriteAllTextAsync(TempPath, json);
+            File.Move(TempPath, NotesPath, true);
+            Notes = newNotes;
+        }
+        finally {
+
+            _saveLock.Release();
+        }
+    }
 
     public async Task SaveNotesAsync() {
 

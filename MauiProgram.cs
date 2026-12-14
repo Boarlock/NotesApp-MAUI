@@ -19,6 +19,24 @@ public static class MauiProgram {
 		builder.Logging.AddDebug();
 #endif
 
+        Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping(
+            "NoUnderline",
+            (handler, view) => {
+#if ANDROID
+        handler.PlatformView.BackgroundTintList =
+            Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+#endif
+    });
+
+        Microsoft.Maui.Handlers.EditorHandler.Mapper.AppendToMapping(
+            "NoUnderline",
+            (handler, view) => {
+#if ANDROID
+        handler.PlatformView.BackgroundTintList =
+            Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+#endif
+    });
+
         return builder.Build();
     }
 }

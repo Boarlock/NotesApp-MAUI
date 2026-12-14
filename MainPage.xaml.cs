@@ -19,6 +19,7 @@ public partial class MainPage : ContentPage {
     protected override async void OnAppearing() {
 
         base.OnAppearing();
+        Navigating = false;
 
         await App.Database.LoadNotesAsync();
 
@@ -27,7 +28,7 @@ public partial class MainPage : ContentPage {
 #endif
     }
 
-    private async void OnAddClicked(object? sender, TappedEventArgs e) {
+    private async void OnAddClicked(object? sender, EventArgs e) {
 
         if (Navigating)
             return;
@@ -37,7 +38,7 @@ public partial class MainPage : ContentPage {
         await Navigation.PushAsync(new NotePage());
     }
 
-    private async void OnSearchClicked(object? sender, TappedEventArgs e) {
+    private void OnSearchClicked(object? sender, EventArgs e) {
 
         if (Navigating)
             return;
@@ -54,7 +55,7 @@ public partial class MainPage : ContentPage {
         await Navigation.PushAsync(new NotePage(note));
     }
 
-    private async void OnDotsClicked(object? sender, EventArgs e) {
+    private void OnDotsClicked(object? sender, EventArgs e) {
 
         if (sender is not BindableObject { BindingContext: Note note } ||
             Navigating)
