@@ -1,14 +1,30 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace Notes;
 
-public class Note {
+public class Note : INotifyPropertyChanged {
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    private void Notify([CallerMemberName] string? name = null)
+        => PropertyChanged?.Invoke(this, new(name));
 
     public Guid Id { get; init; } = Guid.NewGuid();
+    public DateTime Created { get; init; } = DateTime.UtcNow;
+    public string CreatedStringClean => Created.ToLocalTime().ToString("MMM dd, yyyy '●' hh:mm tt");
 
     public string Title { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
-    public string LastModifiedStringClean => LastModified.ToLocalTime().ToString("MMM dd, yyyy '●' hh:mm tt");
 
-    public DateTime Created { get; init; } = DateTime.UtcNow;
-    public DateTime LastModified { get; set; } = DateTime.UtcNow;
+    public DateTime LastModified {
+
+        get;
+        set {
+            field = value;
+            Notify();
+            Notify(nameof(LastModifiedStringClean));
+        }
+    } = DateTime.UtcNow;
+
+    public string LastModifiedStringClean => LastModified.ToLocalTime().ToString("MMM dd, yyyy '●' hh:mm tt");
 }

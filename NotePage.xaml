@@ -37,6 +37,7 @@
                     HorizontalTextAlignment="Start"
                     Focused="OnFieldFocus"
                     Unfocused="OnFieldUnfocus"
+                    TextChanged="OnTextChanged"
                     Margin="10"/>
 
             </Border>
@@ -74,6 +75,46 @@
                     AutoSize="TextChanges" />
 
             </Border>
+
+            <Label
+                FontSize="12"
+                FontFamily="SansSerif"
+                FontAutoScalingEnabled="False"
+                Text="Created"
+                TextColor="White"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                Margin="10,10,0,0"/>
+
+            <Label
+                FontSize="12"
+                FontFamily="SansSerif"
+                FontAutoScalingEnabled="False"
+                Text="{Binding CreatedStringClean}"
+                TextColor="White"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                Margin="10,0,0,0"/>
+
+            <Label
+                FontSize="12"
+                FontFamily="SansSerif"
+                FontAutoScalingEnabled="False"
+                Text="Last Modified"
+                TextColor="White"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                Margin="10,10,0,0"/>
+
+            <Label
+                FontSize="12"
+                FontFamily="SansSerif"
+                FontAutoScalingEnabled="False"
+                Text="{Binding LastModifiedStringClean}"
+                TextColor="White"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                Margin="10,0,0,0"/>
 
         </VerticalStackLayout>
     </ScrollView>

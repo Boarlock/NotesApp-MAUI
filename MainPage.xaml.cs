@@ -5,6 +5,8 @@ namespace Notes;
 
 public partial class MainPage : ContentPage {
 
+    private bool _loaded;
+
     public static bool Navigating { get; set; }
 
     public ObservableCollection<Note> Notes => App.Database.Notes;
@@ -20,6 +22,11 @@ public partial class MainPage : ContentPage {
 
         base.OnAppearing();
         Navigating = false;
+
+        if (_loaded)
+            return;
+
+        _loaded = true;
 
         await App.Database.LoadNotesAsync();
 
