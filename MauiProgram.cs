@@ -18,27 +18,34 @@ public static class MauiProgram {
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-#if DEBUG
+        #if DEBUG
 		builder.Logging.AddDebug();
-#endif
+        #endif
 
+        #if ANDROID
         Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping(
             "NoUnderline",
             (handler, view) => {
-#if ANDROID
-        handler.PlatformView.BackgroundTintList =
-            Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
-#endif
-    });
+
+                handler.PlatformView.BackgroundTintList =
+                    Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+            });
 
         Microsoft.Maui.Handlers.EditorHandler.Mapper.AppendToMapping(
             "NoUnderline",
             (handler, view) => {
-#if ANDROID
-        handler.PlatformView.BackgroundTintList =
-            Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
-#endif
-    });
+
+                handler.PlatformView.BackgroundTintList =
+                    Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+            });
+
+        Microsoft.Maui.Handlers.ToolbarHandler.Mapper.AppendToMapping(
+            "CustomPadding",
+            (handler, view) => {
+
+                handler.PlatformView.SetPadding(12, 12, 12, 12);
+            });
+        #endif
 
         return builder.Build();
     }

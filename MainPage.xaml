@@ -49,19 +49,19 @@
                 x:Name="SearchText"
                 FontSize="20"
                 FontFamily="SansSerif"
-                Text="{Binding Filter}"
+                Placeholder="Search"
                 TextColor="White"
                 VerticalTextAlignment="Center"
                 HorizontalTextAlignment="Start"
                 TextChanged="OnSearchChanged"
-                IsEnabled="{Binding SearchOpen}"
+                IsVisible="False"
                 Margin="10" />
 
         </Grid>
 
         <CollectionView
             Grid.Row="1"
-            ItemsSource="{Binding Notes}">
+            ItemsSource="{Binding VisibleNotes}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="main:Note">
 
@@ -69,7 +69,6 @@
                         Stroke="#3e434e"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 12"
-                        IsEnabled="{Binding NotFiltered}"
                         Margin="10">
 
                         <Border.GestureRecognizers>
@@ -79,7 +78,6 @@
                         <Grid
                             ColumnDefinitions="*,48"
                             RowDefinitions="48,Auto,32"
-                            IsEnabled="{Binding NotFiltered}"
                             Margin="10">
 
                             <Label
@@ -118,10 +116,10 @@
 
                             <ImageButton
                                 Grid.Column="1" Grid.Row="0"
-                                Source="dots_icon.png"
+                                Source="trash_icon.png"
                                 BackgroundColor="Transparent"
                                 Padding="12"
-                                Clicked="OnDotsClicked" />
+                                Clicked="OnDeleteClicked" />
 
                         </Grid>
                     </Border>
