@@ -31,7 +31,7 @@ dotnet build -t:Run -f net11.0-android -c Release
 dotnet publish -f net11.0-android -c Release -p:AndroidPackageFormats=apk
 ```
 
-The signed APK is in `bin/Release/net11.0-android/publish/`.
+The signed APK is on Releases page.
 
 Debug builds fill an empty list with test notes. Release builds don't.
 
